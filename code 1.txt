@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Will You Be My Valentine? 💕</title>
+<style>
+body {
+  background-color: pink;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3rem;
+  color: white;
+  margin-bottom: 40px;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yesBtn {
+  background-color: red;
+  color: white;
+  font-size: 20px;
+}
+
+#noBtn {
+  background-color: white;
+  color: red;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<div>
+  <button id="yesBtn" onclick="goNext()">YES 💕</button>
+  <button id="noBtn" onclick="shrinkNo()">NO 😢</button>
+</div>
+
+<script>
+let yesSize = 20;
+let noSize = 20;
+
+function shrinkNo() {
+  noSize -= 2;
+  yesSize += 2;
+
+  document.getElementById("noBtn").style.fontSize = noSize + "px";
+  document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+
+  if (noSize <= 5) {
+    document.getElementById("noBtn").style.display = "none";
+  }
+}
+
+function goNext() {
+  window.location.href = "photo.html";
+}
+</script>
+
+</body>
+</html>

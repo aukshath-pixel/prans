@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Love Letter 💖</title>
+<style>
+body {
+  background-color: pink;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: Arial;
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  background: #ff6b81;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Flap */
+.flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 110px solid #ff4757;
+  top: 0;
+  left: 0;
+  transition: 0.5s;
+  transform-origin: top;
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  width: 280px;
+  height: 190px;
+  background: white;
+  top: 25px;
+  left: 20px;
+  border-radius: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  font-size: 14px;
+  transform: translateY(150px);
+  transition: 0.8s ease;
+  overflow: auto;
+  text-align: center;
+}
+
+/* Image */
+.letter img {
+  width: 120px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Open animation */
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.open .letter {
+  transform: translateY(-140px);
+}
+
+textarea {
+  width: 250px;
+  height: 70px;
+  border: none;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 6px 15px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2 style="color:white;">Click the envelope 💌</h2>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+
+  <div class="letter">
+    <img src="love.jpg.jpeg">
+
+    <b>My Love 💕</b><br><br>
+
+    <textarea id="msg" placeholder="Write your love letter here..."></textarea><br>
+    <button onclick="saveMsg(event)">Save ❤️</button>
+    <p id="display"></p>
+  </div>
+</div>
+
+<script>
+function openEnvelope() {
+  document.querySelector(".envelope").classList.toggle("open");
+}
+
+function saveMsg(e) {
+  e.stopPropagation();
+  let text = document.getElementById("msg").value;
+  localStorage.setItem("loveMessage", text);
+  document.getElementById("display").innerText = text;
+}
+</script>
+
+</body>
+</html>
